@@ -7,6 +7,14 @@ Dois protótipos independentes, com marcas fictícias, para apresentar formas de
 
 Os temas foram escolhidos pelo contraste entre uma necessidade imediata de serviço e uma compra que depende de portfólio e confiança. Não há contatos de prospecção neste repositório.
 
+## Referências e verificação
+
+O [registro de referências da segunda versão](docs/referencias-v2.md) descreve as escolhas de conteúdo e jornada. Antes de uma publicação, verifique links e âncoras com:
+
+```sh
+python tools/verificar_sites.py
+```
+
 ## Rodar localmente
 
 Na raiz, execute `python -m http.server 8000` e abra `http://localhost:8000`. O projeto é estático e não exige build. Cada demonstração tem sua própria pasta de código e recursos.
