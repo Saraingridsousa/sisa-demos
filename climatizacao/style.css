@@ -249,3 +249,18 @@ label b{color:#87391f}
 .fault-panel,.handoff{padding:42px 0}.fault-grid,.context-card,.context-card:nth-child(even),.compare-grid{grid-template-columns:1fr}.context-card:nth-child(even) figure,.context-card:nth-child(even) .context-copy{grid-area:auto}.context-card img{height:auto}
 .compare-card.scheduled{border-left:0;border-top:1px solid var(--line)}.ticket-fields div{grid-template-columns:1fr;gap:4px}.fault-intro{max-width:45ch}
 }
+
+/* Fotografias de referência técnica */
+.field-photo{margin:0;align-self:start;background:#fff;border:1px solid var(--line);min-width:0}
+.field-photo img{display:block;width:100%;height:clamp(200px,29vw,325px);object-fit:cover;object-position:center 47%;background:#c3d0d9}
+.field-photo figcaption{display:grid;grid-template-columns:auto 1fr;gap:5px 8px;padding:9px 11px 11px;align-items:start;color:#284663;font-size:.79rem;line-height:1.4}
+.field-photo figcaption b{font:800 .63rem/1.45 var(--mono);background:#ffe1d3;color:#70341f;padding:2px 4px;align-self:start}
+.field-photo figcaption small{grid-column:2;color:#4b6278;font-size:.69rem}
+.field-photo figcaption a{text-decoration:underline;text-underline-offset:2px}
+.field-photo-equipment{margin-top:15px;border-color:#476176;background:#142c43}
+.field-photo-equipment img{height:clamp(145px,20vw,215px);object-position:center 52%}
+.field-photo-equipment figcaption,.field-photo-equipment figcaption small{color:#c8dfee}
+.handoff-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.8fr);gap:17px;align-items:start}
+.field-photo-service img{object-position:center 48%}
+.field-photo-service figcaption{padding-bottom:14px}
+@media(max-width:680px){.handoff-layout{grid-template-columns:1fr}.field-photo-service img{height:255px}.field-photo-equipment img{height:175px}}
