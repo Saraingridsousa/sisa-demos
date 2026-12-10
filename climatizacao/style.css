@@ -277,3 +277,31 @@ label b{color:#87391f}
 .voices-grid blockquote:before{content:"“"}
 .voices-grid blockquote:after{content:"”"}
 @media(max-width:680px){.field-voices{padding:44px 0}.voices-grid{grid-template-columns:1fr}.voices-grid figure{border-right:0;border-bottom:1px solid #53708a}.voices-grid figure:last-child{border-bottom:0}}
+
+/* Cabeçalho: a navegação continua disponível sem JavaScript. */
+.top .header-inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(12px,2vw,30px)}
+.top .brand,.top .nav-cta,.top nav a{white-space:nowrap}
+.top .nav-cta{justify-self:end}
+.top .nav-mobile-cta,.top .nav-toggle{display:none}
+.top nav a{display:flex;align-items:center;min-height:38px}
+@media(max-width:960px){
+.top .header-inner{grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;padding-block:7px}
+.top .nav-cta{grid-column:2;grid-row:1}
+.top .nav-toggle:not([hidden]){display:grid;grid-column:3;grid-row:1;place-items:center;width:44px;height:44px;padding:0;color:#f5f8fc;background:#1e3246;border:1px solid #536b80;border-radius:3px;cursor:pointer}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{width:17px;height:2px;background:currentColor;position:relative;display:block;transition:transform .2s}
+.nav-toggle span::before,.nav-toggle span::after{content:"";position:absolute;inset-inline-start:0}
+.nav-toggle span::before{transform:translateY(-5px)}
+.nav-toggle span::after{transform:translateY(5px)}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:rotate(-45deg)}
+.top nav{display:grid;grid-column:1/-1;justify-content:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px;padding:6px 0 3px;border-top:1px solid #475c71}
+.top[data-nav-enhanced]:not([data-nav-open]) nav{display:none}
+.top nav a{white-space:normal;line-height:1.38;min-height:43px;padding:4px 6px}
+}
+@media(max-width:420px){
+.top .header-inner{grid-template-columns:minmax(0,1fr) auto}
+.top .nav-toggle:not([hidden]){grid-column:2}
+.top .nav-cta{display:none}
+.top nav .nav-mobile-cta{display:flex;color:#ffb092}
+}

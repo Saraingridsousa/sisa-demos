@@ -102,3 +102,37 @@ baixar.addEventListener("click", () => {
 });
 baixar.hidden = false;
 montarLista();
+
+(() => {
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.getElementById("nav-principal");
+  const cabecalho = toggle.closest(".top");
+  const compacta = matchMedia("(max-width: 960px)");
+  function abrir(aberto) {
+    cabecalho.toggleAttribute("data-nav-open", aberto);
+    toggle.setAttribute("aria-expanded", String(aberto));
+    toggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  }
+  toggle.hidden = false;
+  cabecalho.setAttribute("data-nav-enhanced", "");
+  toggle.addEventListener("click", () => abrir(toggle.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href^='#']");
+    if (!compacta.matches || !link) return;
+    const destino = document.getElementById(link.hash.slice(1));
+    abrir(false);
+    if (destino) {
+      if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+      destino.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !cabecalho.hasAttribute("data-nav-open")) return;
+    abrir(false);
+    toggle.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!cabecalho.contains(event.target)) abrir(false);
+  });
+  compacta.addEventListener("change", () => abrir(false));
+})();
