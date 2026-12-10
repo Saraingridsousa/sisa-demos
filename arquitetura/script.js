@@ -71,56 +71,49 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  if(img.complete&&!img.naturalWidth)fallback();
 });
 
+const preferenciaMovimento = matchMedia('(prefers-reduced-motion: reduce)');
+const reduzirMovimento = $('reduzir-movimento');
+let movimentoManual = false;
+try { movimentoManual = localStorage.getItem('linha-clara-reduzir-movimento') === 'sim'; } catch {}
+const movimentoReduzido = () => movimentoManual || preferenciaMovimento.matches;
+
 (() => {
  const galeria = document.querySelector('.hero-gallery');
  const slides = [...galeria.querySelectorAll('[data-slide]')];
- const player = galeria.querySelector('.hero-player');
- const deck = $('hero-deck');
- const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
- const play = $('hero-play');
- let atual = 0, pausa = preferencia.matches, visivel = !('IntersectionObserver' in window);
- let cursor = false, foco = false, timer, toque;
- player.hidden = false;
+ let atual = 0, timer, visivel = !('IntersectionObserver' in window);
+
  function agendar() {
   clearTimeout(timer);
-  play.textContent = pausa ? 'Reproduzir fotos' : 'Pausar fotos';
-  if (!pausa && !cursor && !foco && visivel && !document.hidden)
-   timer = setTimeout(() => exibir(atual + 1, false), 6500);
+  if (!movimentoReduzido() && visivel && !document.hidden && slides.length > 1)
+   timer = setTimeout(avancar, 4700);
  }
- function exibir(pos, manual) {
-  atual = (pos + slides.length) % slides.length;
+ function avancar() {
+  if (movimentoReduzido() || !visivel || document.hidden) return;
+  atual = (atual + 1) % slides.length;
   slides.forEach((slide, i) => {
    slide.classList.toggle('is-current', i === atual);
    slide.setAttribute('aria-hidden', String(i !== atual));
   });
-  $('hero-current').textContent = String(atual + 1).padStart(2,'0');
-  if (manual) {
-   pausa = true;
-   $('hero-status').textContent = 'Foto ' + (atual + 1) + ' de ' + slides.length + ': ' + slides[atual].querySelector('strong').textContent;
-  }
   agendar();
  }
- $('hero-prev').addEventListener('click', () => exibir(atual - 1, true));
- $('hero-next').addEventListener('click', () => exibir(atual + 1, true));
- play.addEventListener('click', () => { pausa = !pausa; agendar(); });
- galeria.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse'){ cursor=true; agendar(); } });
- galeria.addEventListener('pointerleave', () => { cursor=false; agendar(); });
- galeria.addEventListener('focusin', () => { foco=true; agendar(); });
- galeria.addEventListener('focusout', e => { if(!galeria.contains(e.relatedTarget)){ foco=false; agendar(); } });
- deck.addEventListener('touchstart', e => { if (e.touches.length === 1) toque = [e.touches[0].clientX,e.touches[0].clientY]; }, {passive:true});
- deck.addEventListener('touchend', e => {
-  if (!toque || !e.changedTouches.length) return;
-  const dx=e.changedTouches[0].clientX-toque[0], dy=e.changedTouches[0].clientY-toque[1];
-  toque=null;
-  if (Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.25) exibir(atual+(dx<0?1:-1),true);
- }, {passive:true});
- deck.addEventListener('touchcancel', () => { toque=null; }, {passive:true});
+ function aplicarPreferencia() {
+  document.documentElement.dataset.movimento = movimentoReduzido() ? 'reduzido' : 'normal';
+  reduzirMovimento.setAttribute('aria-pressed', String(movimentoReduzido()));
+  reduzirMovimento.hidden = preferenciaMovimento.matches;
+  agendar();
+ }
+ reduzirMovimento.addEventListener('click', () => {
+  movimentoManual = !movimentoManual;
+  try { localStorage.setItem('linha-clara-reduzir-movimento', movimentoManual ? 'sim' : 'nao'); } catch {}
+  aplicarPreferencia();
+ });
  document.addEventListener('visibilitychange', agendar);
- preferencia.addEventListener('change', () => { if(preferencia.matches) pausa=true; agendar(); });
+ preferenciaMovimento.addEventListener('change', aplicarPreferencia);
  if ('IntersectionObserver' in window) new IntersectionObserver(([entrada]) => {
-  visivel=entrada.isIntersecting; agendar();
- }, {threshold:.35}).observe(galeria);
- agendar();
+  visivel = entrada.isIntersecting && entrada.intersectionRatio >= .2;
+  agendar();
+ }, {threshold:.2}).observe(galeria);
+ aplicarPreferencia();
 })();
 
 (() => {
@@ -128,7 +121,6 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  if(!trilho) return;
  const fotos=[...trilho.children];
  const ant=$('ensaio-anterior'), prox=$('ensaio-proximo');
- const semMovimento=matchMedia('(prefers-reduced-motion: reduce)');
  let atual=0, frame;
  document.querySelector('.ensaio-actions').hidden=false;
  function controles() {
@@ -141,7 +133,7 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  }
  function mover(n) {
   if(n<0||n>=fotos.length)return;
-  trilho.scrollTo({left:fotos[n].offsetLeft-fotos[0].offsetLeft,behavior:semMovimento.matches?'instant':'smooth'});
+  trilho.scrollTo({left:fotos[n].offsetLeft-fotos[0].offsetLeft,behavior:movimentoReduzido()?'instant':'smooth'});
   $('ensaio-status').textContent='Referência '+(n+1)+': '+fotos[n].querySelector('h3').textContent;
  }
  trilho.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(controles);},{passive:true});
