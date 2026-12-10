@@ -136,3 +136,52 @@ montarLista();
   });
   compacta.addEventListener("change", () => abrir(false));
 })();
+
+(() => {
+  const carrossel = document.querySelector("[data-voices]");
+  const slides = [...carrossel.querySelectorAll(".voices-grid figure")];
+  if (slides.length < 2) return;
+  const play = carrossel.querySelector("[data-voice-play]");
+  const contagem = carrossel.querySelector("[data-voice-count]");
+  const alerta = carrossel.querySelector("[data-voice-status]");
+  const poucaAcao = matchMedia("(prefers-reduced-motion: reduce)");
+  const n = slides.length;
+  let indice = 0, timer, pausado = false, visivel = !("IntersectionObserver" in window);
+  let cursor = false, foco = false;
+  function agendar() {
+    clearTimeout(timer);
+    play.textContent = pausado || poucaAcao.matches ? "Reproduzir" : "Pausar";
+    play.hidden = poucaAcao.matches;
+    if (!pausado && !poucaAcao.matches && !cursor && !foco && visivel && !document.hidden)
+      timer = setTimeout(() => exibir(indice + 1), 6000);
+  }
+  function exibir(destino, manual = false) {
+    indice = (destino + n) % n;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("is-current", i === indice);
+      slide.setAttribute("aria-hidden", String(i !== indice));
+    });
+    contagem.textContent = String(indice + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+    if (manual) {
+      pausado = true;
+      alerta.textContent = "Depoimento " + (indice + 1) + " de " + n + ": " + slides[indice].querySelector("figcaption b").textContent;
+    }
+    agendar();
+  }
+  carrossel.querySelector("[data-voice-prev]").addEventListener("click", () => exibir(indice - 1, true));
+  carrossel.querySelector("[data-voice-next]").addEventListener("click", () => exibir(indice + 1, true));
+  play.addEventListener("click", () => { pausado = !pausado; agendar(); });
+  carrossel.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { cursor = true; agendar(); } });
+  carrossel.addEventListener("pointerleave", () => { cursor = false; agendar(); });
+  carrossel.addEventListener("focusin", () => { foco = true; agendar(); });
+  carrossel.addEventListener("focusout", (e) => { if (!carrossel.contains(e.relatedTarget)) { foco = false; agendar(); } });
+  document.addEventListener("visibilitychange", agendar);
+  poucaAcao.addEventListener("change", agendar);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([item]) => {
+    visivel = item.isIntersecting && item.intersectionRatio >= .18;
+    agendar();
+  }, { threshold: .18 }).observe(carrossel);
+  carrossel.setAttribute("data-ready", "");
+  carrossel.querySelector(".voices-controls").hidden = false;
+  exibir(0);
+})();
