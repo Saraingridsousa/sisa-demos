@@ -41,12 +41,15 @@ document.querySelectorAll('[data-project]').forEach(botao => botao.addEventListe
 }));
 dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 $('project-brief').addEventListener('click', () => dialog.close());
+document.querySelectorAll('[data-servico]').forEach(link => link.addEventListener('click', () => {
+ $('servico').value = link.dataset.servico;
+}));
 const resumo = $('resumo');
 const estado = $('estado');
 $('brief-form').addEventListener('submit', e => {
  e.preventDefault();
  const info = new FormData(e.currentTarget);
- resumo.value = ['BRIEFING INICIAL DE PROJETO', '', 'Tipo de espaço: '+info.get('tipo'), 'Prioridade: '+info.get('prioridade'), 'O que quero mudar: '+(String(info.get('objetivo')).trim() || 'Ainda vou definir.'), '', 'Para a primeira conversa: separar medidas, fotos e referências do espaço.'].join('\n');
+ resumo.value = ['BRIEFING INICIAL DE PROJETO', '', 'Tipo de espaço: '+info.get('tipo'), 'Etapa: '+(info.get('servico') || 'Ainda vou definir.'), 'Prioridade: '+info.get('prioridade'), 'O que quero mudar: '+(String(info.get('objetivo')).trim() || 'Ainda vou definir.'), '', 'Para a primeira conversa: separar medidas, fotos e referências do espaço.'].join('\n');
  $('brief-result').hidden = false;
  estado.textContent = 'Briefing gerado. Você pode copiar ou baixar.';
  resumo.focus();
