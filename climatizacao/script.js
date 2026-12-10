@@ -17,6 +17,7 @@ const servicos = {
 document.querySelectorAll(".select-service").forEach((botao) => {
   botao.addEventListener("click", () => {
     necessidade.value = botao.dataset.need;
+    if (botao.dataset.ambiente) document.getElementById("ambiente").value = botao.dataset.ambiente;
     resultado.hidden = true;
     necessidade.focus();
   });
