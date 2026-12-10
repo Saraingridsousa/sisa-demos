@@ -70,3 +70,55 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  img.addEventListener('error',fallback);
  if(img.complete&&!img.naturalWidth)fallback();
 });
+
+(() => {
+ const galeria = document.querySelector('.hero-gallery');
+ const slides = [...galeria.querySelectorAll('[data-slide]')];
+ const player = galeria.querySelector('.hero-player');
+ const deck = $('hero-deck');
+ const preferencia = matchMedia('(prefers-reduced-motion: reduce)');
+ const play = $('hero-play');
+ let atual = 0, pausa = preferencia.matches, visivel = !('IntersectionObserver' in window);
+ let cursor = false, foco = false, timer, toque;
+ player.hidden = false;
+ function agendar() {
+  clearTimeout(timer);
+  play.textContent = pausa ? 'Reproduzir fotos' : 'Pausar fotos';
+  if (!pausa && !cursor && !foco && visivel && !document.hidden)
+   timer = setTimeout(() => exibir(atual + 1, false), 6500);
+ }
+ function exibir(pos, manual) {
+  atual = (pos + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+   slide.classList.toggle('is-current', i === atual);
+   slide.setAttribute('aria-hidden', String(i !== atual));
+  });
+  $('hero-current').textContent = String(atual + 1).padStart(2,'0');
+  if (manual) {
+   pausa = true;
+   $('hero-status').textContent = 'Foto ' + (atual + 1) + ' de ' + slides.length + ': ' + slides[atual].querySelector('strong').textContent;
+  }
+  agendar();
+ }
+ $('hero-prev').addEventListener('click', () => exibir(atual - 1, true));
+ $('hero-next').addEventListener('click', () => exibir(atual + 1, true));
+ play.addEventListener('click', () => { pausa = !pausa; agendar(); });
+ galeria.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse'){ cursor=true; agendar(); } });
+ galeria.addEventListener('pointerleave', () => { cursor=false; agendar(); });
+ galeria.addEventListener('focusin', () => { foco=true; agendar(); });
+ galeria.addEventListener('focusout', e => { if(!galeria.contains(e.relatedTarget)){ foco=false; agendar(); } });
+ deck.addEventListener('touchstart', e => { if (e.touches.length === 1) toque = [e.touches[0].clientX,e.touches[0].clientY]; }, {passive:true});
+ deck.addEventListener('touchend', e => {
+  if (!toque || !e.changedTouches.length) return;
+  const dx=e.changedTouches[0].clientX-toque[0], dy=e.changedTouches[0].clientY-toque[1];
+  toque=null;
+  if (Math.abs(dx)>52 && Math.abs(dx)>Math.abs(dy)*1.25) exibir(atual+(dx<0?1:-1),true);
+ }, {passive:true});
+ deck.addEventListener('touchcancel', () => { toque=null; }, {passive:true});
+ document.addEventListener('visibilitychange', agendar);
+ preferencia.addEventListener('change', () => { if(preferencia.matches) pausa=true; agendar(); });
+ if ('IntersectionObserver' in window) new IntersectionObserver(([entrada]) => {
+  visivel=entrada.isIntersecting; agendar();
+ }, {threshold:.35}).observe(galeria);
+ agendar();
+})();
