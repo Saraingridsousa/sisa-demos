@@ -122,3 +122,31 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  }, {threshold:.35}).observe(galeria);
  agendar();
 })();
+
+(() => {
+ const trilho=$('ensaio-trilho');
+ if(!trilho) return;
+ const fotos=[...trilho.children];
+ const ant=$('ensaio-anterior'), prox=$('ensaio-proximo');
+ const semMovimento=matchMedia('(prefers-reduced-motion: reduce)');
+ let atual=0, frame;
+ document.querySelector('.ensaio-actions').hidden=false;
+ function controles() {
+  const inicio=trilho.firstElementChild.offsetLeft;
+  const fim=Math.max(0,trilho.scrollWidth-trilho.clientWidth);
+  const offsets=fotos.map(f=>Math.min(fim,f.offsetLeft-inicio));
+  atual=offsets.reduce((melhor,p,i)=>Math.abs(p-trilho.scrollLeft)<=Math.abs(offsets[melhor]-trilho.scrollLeft)?i:melhor,0);
+  ant.disabled=atual===0; prox.disabled=atual===fotos.length-1;
+  $('ensaio-contagem').textContent=String(atual+1).padStart(2,'0')+' / '+String(fotos.length).padStart(2,'0');
+ }
+ function mover(n) {
+  if(n<0||n>=fotos.length)return;
+  trilho.scrollTo({left:fotos[n].offsetLeft-fotos[0].offsetLeft,behavior:semMovimento.matches?'instant':'smooth'});
+  $('ensaio-status').textContent='Referência '+(n+1)+': '+fotos[n].querySelector('h3').textContent;
+ }
+ trilho.addEventListener('scroll',()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(controles);},{passive:true});
+ trilho.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();mover(atual+(e.key==='ArrowRight'?1:-1));}});
+ ant.addEventListener('click',()=>mover(atual-1));prox.addEventListener('click',()=>mover(atual+1));
+ window.addEventListener('resize',controles);
+ controles();
+})();
