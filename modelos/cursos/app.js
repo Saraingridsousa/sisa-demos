@@ -11,10 +11,22 @@ const resumo = $("resumo");
 const cards = [...document.querySelectorAll(".course")];
 const buttons = [...document.querySelectorAll("[data-turma]")];
 let iniciador;
+let modo = "";
+const modos = [...document.querySelectorAll("[data-modo]")];
+function selecionarModo(novo) {
+  modo = novo;
+  modos.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.modo===modo)));
+  render();
+}
+modos.forEach(b=>b.addEventListener("click",()=>selecionarModo(b.dataset.modo)));
+document.querySelectorAll("[data-atalho]").forEach(a=>a.addEventListener("click",()=>{
+  filtros.reset();
+  selecionarModo(a.dataset.atalho);
+}));
 function render(){
   let total=0;
   cards.forEach(card=>{
-    const shown=(!idade.value||card.dataset.idade===idade.value)&&(!turno.value||card.dataset.turno===turno.value);
+    const shown=(!modo||card.dataset.modalidade===modo)&&(!idade.value||card.dataset.idade===idade.value)&&(!turno.value||card.dataset.turno===turno.value);
     card.hidden=!shown;
     if(shown)total++;
   });
@@ -23,7 +35,7 @@ function render(){
 }
 filtros.addEventListener("change",render);
 filtros.addEventListener("reset",()=>queueMicrotask(render));
-$("limpar-vazio").addEventListener("click",()=>{filtros.reset();idade.focus()});
+$("limpar-vazio").addEventListener("click",()=>{filtros.reset();selecionarModo("");idade.focus()});
 filtros.hidden=false;
 document.documentElement.classList.add("interativo");
 buttons.forEach(button=>button.addEventListener("click",()=>{
