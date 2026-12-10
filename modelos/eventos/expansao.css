@@ -1,0 +1,70 @@
+.exp-cap{font-size:.72rem;font-weight:800;letter-spacing:.15em;line-height:1.5}
+.exp-photo{position:relative;overflow:hidden;margin:0}
+.exp-photo img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.exp-photo figcaption{letter-spacing:.12em;font-size:.7rem;font-weight:800;padding-block:.8rem}
+.reviews{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(1rem,6vw,6.5rem);padding-block:clamp(3.75rem,9vw,8.5rem)}
+.review-head h2{font:400 clamp(2.65rem,6vw,5.25rem)/.98 Georgia,serif;letter-spacing:-.065em;margin:.55rem 0 1rem}
+.review-note{font-size:.79rem}
+.review-window{position:relative;display:grid;grid-template-rows:1fr auto;min-height:285px;min-width:0}
+.comment-card{padding:clamp(1rem,4vw,2.8rem) clamp(1.3rem,4vw,3rem) .75rem}
+.quote-tick{display:block;font:400 7rem/.58 Georgia,serif;margin-top:.28em}
+.comment-card blockquote{font:400 clamp(1.32rem,2.65vw,2.35rem)/1.17 Georgia,serif;margin:.7rem 0 1.15rem}
+.comment-card p{font-size:.85rem;font-weight:700}
+.review-controls{display:flex;align-items:center;gap:10px;padding:0 clamp(1.3rem,4vw,3rem) 1.35rem}
+.review-controls button{appearance:none;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid currentColor;background:transparent;border-radius:50%;color:inherit;cursor:pointer;font-size:1.2rem;line-height:1}
+.review-controls button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.review-controls span{min-width:3.5ch;text-align:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+[data-pause]{margin-left:auto}
+@media(max-width:750px){.reviews{grid-template-columns:1fr}.review-window{min-height:267px}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.exp-photo:hover img{transform:scale(1.045)}}
+@media(prefers-reduced-motion:no-preference){
+  .enter-photo{animation:exp-entrar .77s cubic-bezier(.15,.7,.25,1) both}
+  .comment-card:not([hidden]){animation:exp-entrar .4s ease both}
+  @keyframes exp-entrar{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.review-controls{display:none!important}}
+:root{color-scheme:light;--ink:#faf0e5;--panel:#f0e0cf;--paper:#291d17;--muted:#614939;--line:#bf9e85;--amber:#8b3f20}
+body{background:radial-gradient(ellipse at 100% 0,#f5dfc8 0,transparent 35rem),#faf0e5}
+.hero .cover img{height:100%;aspect-ratio:1.24;object-fit:cover;object-position:53% 50%}.hero .cover{box-shadow:14px 15px 0 #e5cfb7}
+.button{background:#8b3f20;color:#fff8ed}.button:hover{background:#723116}.button.thin:hover{color:#fff8ed}
+.event-cenas{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(.8rem,3vw,2.9rem);padding:1.2rem 0 3rem;align-items:end}
+.event-cenas .exp-photo{padding-bottom:.2rem;border-bottom:1px solid var(--line)}
+.event-cenas figure:first-child img{aspect-ratio:1.1}.event-cenas figure:last-child img{aspect-ratio:1.65}
+.formatos .tiles img{aspect-ratio:1.55;object-fit:cover;margin-bottom:1rem;border-radius:2px}
+.formatos .tiles button{color:var(--amber)}
+.event-run{background:#3d281f;color:#fff0dc;margin-top:clamp(2rem,6vw,5rem)}
+.event-run>.shell,.event-visita{padding-block:clamp(4rem,8vw,7rem)}
+.event-run h2,.event-visita h2{font:400 clamp(2.7rem,5.5vw,5.1rem)/.98 Georgia,serif;letter-spacing:-.06em;margin:.65rem 0 1rem}
+.event-run .exp-cap{color:#ffd594}
+.event-run ol,.event-visita ul{padding:0;list-style:none;display:grid;gap:1.25rem;margin:2.75rem 0 0}
+.event-run ol{grid-template-columns:repeat(4,1fr)}
+.event-run li{padding-top:.9rem;border-top:1px solid #ab8b74}
+.event-run time{color:#ffbf81;font-variant-numeric:tabular-nums;font-weight:850}
+.event-run li h3{font:400 1.55rem/1.2 Georgia,serif;margin:.52rem 0}
+.event-run li p{font-size:.92rem;color:#f0d8c3}
+.event-visita{display:grid;grid-template-columns:1fr .95fr;gap:clamp(1.5rem,7vw,6rem);align-items:start}
+.event-visita ul{margin:0}
+.event-visita li{padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.event-visita li strong{color:var(--amber)}.event-visita li p{margin-top:.3rem}
+.review-window{border:1px solid #aa8064;background:#f0dfce;color:#3d281f}
+.quote-tick,.review-note{color:#7b3d23}
+@media(max-width:800px){.event-run ol{grid-template-columns:repeat(2,1fr)}.top nav{gap:12px}}
+@media(max-width:570px){.event-visita,.event-cenas{grid-template-columns:1fr}.event-cenas figure img{aspect-ratio:1.6!important}.event-run ol{grid-template-columns:1fr}.hero .cover{box-shadow:7px 9px 0 #e5cfb7}.top nav{flex-wrap:wrap;justify-content:flex-start}}
+
+/* Abertura em álbum, com composição central em vez de grade lado a lado. */
+.hero{display:flex;flex-direction:column;align-items:center;gap:clamp(1.25rem,4vw,3.5rem);padding-top:clamp(3.25rem,7vw,6.5rem);padding-bottom:clamp(1.2rem,4vw,3.5rem)}
+.hero-copy{width:100%;text-align:center;justify-items:center;gap:clamp(.8rem,1.8vw,1.6rem)}
+.hero h1{max-width:15ch;font-size:clamp(2.9rem,7.3vw,7.6rem)}
+.hero-copy>p:not(.eyebrow){max-width:52ch}
+.hero .cover.exp-album{width:100%;box-shadow:none;border:0;padding:0;background:none}
+.exp-album-strip{display:grid;grid-template-columns:1fr 2.35fr 1fr;align-items:center;gap:clamp(.35rem,1.2vw,1.08rem)}
+.exp-album-strip>div{overflow:hidden;width:100%;box-shadow:0 0 0 1px #8c613947}
+.hero .exp-album-strip img{display:block;width:100%;height:auto;aspect-ratio:.87;object-fit:cover;transition:transform .67s cubic-bezier(.16,1,.3,1)}
+.hero .exp-album-strip>div:nth-child(2) img{aspect-ratio:1.72;object-position:57% 52%}
+.hero .exp-album-strip>div:nth-child(1) img{object-position:53% 45%}
+.hero .exp-album-strip>div:nth-child(3) img{object-position:55% 53%}
+.hero .exp-album figcaption{display:grid;grid-template-columns:1fr 2.35fr 1fr;text-align:center;letter-spacing:.07em;gap:clamp(.35rem,1.2vw,1.08rem);line-height:1.3;padding:1rem 0 0}
+.hero .exp-album figcaption span{background:none;text-align:center;padding:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.exp-album-strip>div:hover img{transform:scale(1.045)}}
+@media(max-width:620px){.hero{gap:1.5rem}.hero .exp-album figcaption{font-size:.59rem}.hero h1{font-size:clamp(2.45rem,10vw,3.9rem)}.hero .exp-album-strip>div:nth-child(2) img{aspect-ratio:1.3}}
