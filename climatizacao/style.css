@@ -112,3 +112,31 @@ details p{color:var(--muted);font-size:.92rem;padding:7px 0 3px 16px}
 .context-copy .text-link{color:var(--accent)}
 .header-inner nav{flex-wrap:wrap;justify-content:center;gap:6px 18px}
 @media(max-width:680px){.context-grid{grid-template-columns:1fr}.contexts{padding-block:49px}}
+
+/* Comparativo e guia de preparação */
+.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.compare-card{padding:clamp(20px,4vw,34px);border:1px solid var(--line);background:white;border-radius:16px;min-width:0}
+.compare-card.scheduled{background:#dff2ec;border-color:#b2d6ce}
+.compare-card h3{font-size:clamp(1.65rem,3vw,2.45rem);margin:8px 0}
+.compare-card>p:not(.eyebrow){color:var(--muted)}
+.compare-card dl{margin:23px 0 8px}
+.compare-card dt{font-weight:800;margin-top:11px;border-top:1px solid #bdcecd;padding-top:9px}
+.compare-card dd{margin:5px 0 13px;color:#3e5f61;font-size:.91rem}
+.compare-card .text-link{color:var(--accent)}
+.plan-note{margin-top:18px;background:#edf7f2;border-left:3px solid var(--accent);padding:12px 15px;color:#385555;font-size:.87rem}
+.prep-section{padding:68px 0;background:#f4efe2;border-bottom:1px solid #e5d7bd}
+.prep-grid{display:grid;grid-template-columns:.93fr 1.07fr;gap:clamp(20px,7vw,74px);align-items:start}
+.prep-grid>div>p:not(.eyebrow){margin:13px 0;color:#4a615f;max-width:41ch}
+.prep-tip{border-left:2px solid #a96c3f;padding:0 0 0 13px;margin-top:24px;font-size:.89rem}
+.prep-tip b,.prep-tip p{color:#544939}
+.prep-interactive{padding:clamp(18px,4vw,28px);background:#fffdf7;border:1px solid #dbcdb6;border-radius:14px;min-width:0}
+.prep-interactive>label{display:block;margin-bottom:6px}
+.prep-interactive .prep-count{margin:10px 0;color:#075f58;font-size:.8rem;font-weight:800}
+.prep-itens{display:grid;gap:5px}
+.prep-itens label{display:flex;gap:10px;align-items:center;min-height:42px;padding:8px 9px;background:#f4f5ee;border:1px solid #dedfd2;border-radius:7px;color:#284642;font-weight:700}
+.prep-itens label:has(input:checked){background:#dfefe6;border-color:#a7cabb}
+.prep-itens input{width:17px;height:17px;flex-shrink:0;accent-color:var(--accent)}
+#prep-download{margin-top:15px}
+.prep-section .eyebrow{color:#16675d}
+.footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+@media(max-width:680px){.compare-grid,.prep-grid{grid-template-columns:1fr}.prep-section{padding-block:48px}.compare-card dl{margin-top:16px}}

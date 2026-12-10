@@ -55,3 +55,50 @@ copiar.addEventListener("click", async () => {
     status.textContent = "Texto selecionado. Use a função Copiar do seu dispositivo.";
   }
 });
+
+const checklist = document.getElementById("tipo-lista");
+const lista = document.getElementById("prep-itens");
+const contador = document.getElementById("prep-contagem");
+const baixar = document.getElementById("prep-download");
+const listas = {
+  instalacao: ["Medidas aproximadas e uso do ambiente", "Faixa de sol e calor no período de uso", "Marca e modelo do aparelho, se já comprado", "Locais possíveis para as unidades e acesso externo", "Regras de fachada ou instalação do condomínio"],
+  limpeza: ["Marca e modelo do aparelho", "Data aproximada da última higienização", "Quantidade de aparelhos a limpar", "Nível de uso, poeira ou odores observados", "Horário em que o ambiente estará disponível"],
+  corretiva: ["Marca, modelo e código de erro, se visível", "Sintoma principal e quando começou", "Se a falha acontece sempre ou só em certos horários", "Manutenção ou alteração recente de configuração", "Horário em que o aparelho poderá ser avaliado"],
+  plano: ["Lista de aparelhos e áreas atendidas", "Horários de operação e períodos críticos", "Histórico de manutenção disponível", "Janelas de atendimento por setor", "Registro de visitas e serviço que deseja contratar"]
+};
+const marcados = Object.fromEntries(Object.keys(listas).map(k => [k, new Set()]));
+function atualizarContador() {
+  const k = checklist.value;
+  contador.textContent = marcados[k].size + " de " + listas[k].length + " itens prontos";
+}
+function montarLista() {
+  const k = checklist.value;
+  lista.replaceChildren();
+  listas[k].forEach((item, i) => {
+    const label = document.createElement("label");
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.checked = marcados[k].has(i);
+    check.addEventListener("change", () => {
+      check.checked ? marcados[k].add(i) : marcados[k].delete(i);
+      atualizarContador();
+    });
+    label.append(check, document.createTextNode(item));
+    lista.append(label);
+  });
+  atualizarContador();
+}
+checklist.addEventListener("change", montarLista);
+baixar.addEventListener("click", () => {
+  const k = checklist.value;
+  const linhas = listas[k].map((item, i) => (marcados[k].has(i) ? "[x] " : "[ ] ") + item);
+  const texto = ["Brisa Técnica — checklist de preparação", checklist.options[checklist.selectedIndex].text, "", ...linhas].join("\n");
+  const url = URL.createObjectURL(new Blob([texto], {type:"text/plain;charset=utf-8"}));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "checklist-brisa-tecnica.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+});
+baixar.hidden = false;
+montarLista();

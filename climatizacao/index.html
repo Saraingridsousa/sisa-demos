@@ -12,7 +12,7 @@
 <header class="top">
 <div class="wrap header-inner">
 <a class="brand" href="#" aria-label="Brisa Técnica, início"><img src="assets/marca.svg" width="42" height="42" alt=""><span>brisa<b>técnica</b><small>CLIMATIZAÇÃO</small></span></a>
-<nav aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#ambientes">Ambientes</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
+<nav aria-label="Navegação principal"><a href="#servicos">Serviços</a><a href="#ambientes">Ambientes</a><a href="#checklist">Checklist</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
 <a class="btn small nav-cta" href="#diagnostico">Diagnóstico rápido <span aria-hidden="true">↗</span></a>
 </div>
 </header>
@@ -47,6 +47,13 @@
 <article class="context-card"><figure><img src="assets/ambiente-residencial.svg" alt="Ilustração de uma sala clara com aparelho split, janela e sofá" width="700" height="360" loading="lazy"><figcaption>01 / PROJETO RESIDENCIAL</figcaption></figure><div class="context-copy"><p class="kicker">PARA SUA CASA</p><h3>Mais sossego no dia a dia.</h3><p>Uma instalação para dormir, trabalhar ou receber gente precisa considerar o espaço sem criar corrente de ar desconfortável.</p><ul><li>Incidência do sol e uso do cômodo</li><li>Posição do equipamento, tomada e dreno</li><li>Acesso à unidade externa e regras do condomínio</li></ul><button type="button" class="text-link select-service" data-need="instalacao" data-ambiente="Residência">Planejar para casa <span aria-hidden="true">↗</span></button></div></article>
 <article class="context-card"><figure><img src="assets/ambiente-comercial.svg" alt="Ilustração de uma loja com balcão, equipamento de climatização e vitrine iluminada" width="700" height="360" loading="lazy"><figcaption>02 / PROJETO COMERCIAL</figcaption></figure><div class="context-copy"><p class="kicker">PARA O SEU NEGÓCIO</p><h3>Conforto sem parar a operação.</h3><p>Vitrine, equipamentos ligados e fluxo de pessoas alteram a carga térmica. O atendimento pode ser planejado por equipamento e por janela de acesso.</p><ul><li>Horário de funcionamento e fluxo de pessoas</li><li>Quantidade de aparelhos e áreas atendidas</li><li>Janelas para manutenção com menor impacto</li></ul><button type="button" class="text-link select-service" data-need="duvida" data-ambiente="Comércio ou escritório">Planejar para meu negócio <span aria-hidden="true">↗</span></button></div></article>
 </div></div></section>
+<section class="section wrap" id="planos">
+<div class="section-head"><div><p class="eyebrow">01.5 / PREVENIR OU RESOLVER</p><h2>Visita pontual<br> ou plano preventivo?</h2></div><p>Se o aparelho falhou, você precisa entender a causa. Se o objetivo é manter vários equipamentos em uso, vale organizar o cuidado ao longo do tempo.</p></div>
+<div class="compare-grid">
+<article class="compare-card"><p class="eyebrow">OPÇÃO 01</p><h3>Atendimento pontual</h3><p>Pra um problema específico, uma instalação ou higienização avulsa.</p><dl><dt>Quando faz sentido</dt><dd>O aparelho começou a perder desempenho, gotejar ou fazer ruído.</dd><dt>O que combinar</dt><dd>Escopo da visita, horários disponíveis e como o orçamento será detalhado antes de qualquer reparo.</dd><dt>Depois da visita</dt><dd>Registre o serviço realizado e guarde as recomendações para acompanhar o aparelho.</dd></dl><button data-need="falha" class="text-link select-service" type="button">Ir para diagnóstico <span aria-hidden="true">↗</span></button></article>
+<article class="compare-card scheduled"><p class="eyebrow">OPÇÃO 02</p><h3>Plano preventivo</h3><p>Pra equipes que querem previsibilidade no cuidado de vários aparelhos.</p><dl><dt>Quando faz sentido</dt><dd>O ambiente funciona todos os dias ou depende da climatização em horário de atendimento.</dd><dt>O que combinar</dt><dd>Inventário de equipamentos, frequência de visitas, itens cobertos e como serão tratadas as chamadas extras.</dd><dt>Depois de cada visita</dt><dd>Atualize o histórico por equipamento e deixe a próxima revisão no calendário da operação.</dd></dl><a class="text-link" href="#checklist">Preparar um plano <span aria-hidden="true">↓</span></a></article>
+</div><p class="plan-note"><strong>Para estabelecimentos:</strong> se a sua equipe já adota um plano de manutenção e controle, alinhe com o responsável técnico quais registros o atendimento precisa gerar.</p>
+</section>
 <section class="diagnosis" id="diagnostico">
 <div class="wrap diagnosis-grid">
 <div><p class="eyebrow">02 / DIAGNÓSTICO INICIAL</p><h2>Encontre o<br> próximo passo<span>.</span></h2><p class="diag-text">Responda três perguntas e saia com um resumo pronto para pedir orçamento. É uma triagem inicial, não substitui avaliação técnica.</p><p class="privacy"><span aria-hidden="true">◈</span> Sem cadastro. Nenhum dado é enviado.</p></div>
@@ -71,18 +78,27 @@
 </div>
 </div>
 </section>
+<section class="prep-section" id="checklist"><div class="wrap prep-grid">
+<div><p class="eyebrow">03 / GUIA DE PREPARAÇÃO</p><h2>Deixe a visita<br> mais produtiva.</h2><p>Escolha o tipo de atendimento e marque o que você já tem. O checklist não é obrigatório e não solicita endereço, telefone nem dados de pagamento.</p><div class="prep-tip"><b>Uma dica prática</b><p>Se for seguro, fotografe a etiqueta visível sem desmontar o aparelho. Marca e modelo ajudam mais que uma descrição como “o split branco”.</p></div></div>
+<div class="prep-interactive">
+<label for="tipo-lista">Qual atendimento vai pedir?</label>
+<select id="tipo-lista"><option value="instalacao">Instalação ou mudança de lugar</option><option value="limpeza">Higienização preventiva</option><option value="corretiva">Manutenção corretiva</option><option value="plano">Plano com vários equipamentos</option></select>
+<p class="prep-count" id="prep-contagem" aria-live="polite"></p><div id="prep-itens" class="prep-itens"></div>
+<noscript><p>Para uma primeira avaliação, anote marca, modelo, quantidade de equipamentos, sintoma observado e horários de acesso ao local.</p></noscript>
+<button class="btn small" id="prep-download" type="button" hidden>Baixar checklist (.txt) <span aria-hidden="true">↓</span></button>
+</div></div></section>
 <section class="section wrap" id="processo">
-<div class="section-head"><div><p class="eyebrow">03 / DO PEDIDO AO ATENDIMENTO</p><h2>Sem adivinhação.</h2></div><p>Estas são as informações que ajudam um profissional a avaliar o serviço e preparar um orçamento mais claro.</p></div>
+<div class="section-head"><div><p class="eyebrow">04 / DO PEDIDO AO ATENDIMENTO</p><h2>Sem adivinhação.</h2></div><p>Estas são as informações que ajudam um profissional a avaliar o serviço e preparar um orçamento mais claro.</p></div>
 <ol class="process"><li><span>01.</span><h3>Conte a situação</h3><p>Informe o tipo de aparelho, o ambiente e o que você percebeu no dia a dia.</p></li><li><span>02.</span><h3>Avalie o escopo</h3><p>Confirme o que precisa ser feito no local, se há peças envolvidas e o prazo estimado.</p></li><li><span>03.</span><h3>Combine o atendimento</h3><p>Compare a proposta, tire dúvidas e só então confirme o serviço.</p></li></ol>
 </section>
 <section class="faq" id="duvidas"><div class="wrap faq-grid">
-<div><p class="eyebrow">04 / DÚVIDAS FREQUENTES</p><h2>Antes de ligar<br> o ar.</h2></div>
+<div><p class="eyebrow">05 / DÚVIDAS FREQUENTES</p><h2>Antes de ligar<br> o ar.</h2></div>
 <div><details><summary>Se o aparelho não gela, é sempre falta de gás?</summary><p>Não. Filtros sujos, configuração, falhas elétricas ou problemas no sistema também podem afetar o resfriamento. O sintoma, por si só, não indica qual reparo é necessário.</p></details>
 <details><summary>O que preciso saber antes de instalar um split?</summary><p>Vale informar tamanho e uso do ambiente, limites de acesso e locais possíveis para as unidades. As condições elétricas e o dreno devem ser avaliados antes da instalação.</p></details>
 <details><summary>A cada quanto tempo devo fazer a higienização?</summary><p>Siga o manual do aparelho. Frequência de uso, poeira e condições do ambiente influenciam a necessidade de limpeza e manutenção.</p></details>
 <details><summary>O diagnóstico envia meu pedido para alguém?</summary><p>Não. Este é um site demonstrativo. A orientação e o resumo são gerados no seu navegador e só saem dele se você copiar e compartilhar.</p></details></div>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/marca.svg" width="38" height="38" alt=""><span>brisa<b>técnica</b><small>CLIMATIZAÇÃO</small></span></a><p>Brisa Técnica é uma marca fictícia.<br>Projeto demonstrativo de portfólio por Sara Ingrid.</p><a class="text-link" href="#principal">Voltar ao topo ↑</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><img src="assets/marca.svg" width="38" height="38" alt=""><span>brisa<b>técnica</b><small>CLIMATIZAÇÃO</small></span></a><p>Brisa Técnica é uma marca fictícia.<br>Projeto demonstrativo de portfólio por Sara Ingrid.</p><div class="footer-links"><a class="text-link" href="../">Galeria SISA ↗</a><a class="text-link" href="#principal">Voltar ao topo ↑</a></div></div></footer>
 </body>
 </html>
