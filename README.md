@@ -2,8 +2,8 @@
 
 Dois protótipos independentes, com marcas fictícias, para apresentar formas de vender serviços pelo site sem depender de um formulário genérico.
 
-- **Climatização:** diagnóstico inicial e preparação de um pedido de orçamento, sem envio.
-- **Arquitetura e interiores:** galeria por tipo de projeto e montagem de um briefing, sem envio.
+- **Climatização:** guia técnico de atendimento em campo, navegação por sintomas, checklist e pedido de orçamento local.
+- **Arquitetura e interiores:** experiência editorial com carrossel, ensaio fotográfico, laboratório de luz e briefing local.
 
 Os temas foram escolhidos pelo contraste entre uma necessidade imediata de serviço e uma compra que depende de portfólio e confiança. Não há contatos de prospecção neste repositório.
 
