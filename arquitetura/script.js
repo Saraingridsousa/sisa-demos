@@ -150,3 +150,29 @@ document.querySelectorAll('img[data-fallback]').forEach(img => {
  window.addEventListener('resize',controles);
  controles();
 })();
+
+(() => {
+ const painel=$('luz-quadro');
+ if(painel){
+  const opcoes=document.querySelector('.luz-opcoes');
+  const botoes=[...opcoes.querySelectorAll('button')];
+  const notas={
+   natural:'Luz natural: tons mais neutros deixam as texturas visíveis e facilitam comparar os materiais.',
+   quente:'Fim de tarde: a imagem fica mais quente. A madeira ganha presença e o tecido claro perde um pouco da neutralidade.',
+   contraste:'Luz pontual: o contraste cresce e o olhar vai para as partes iluminadas. A circulação ainda precisa de luz suficiente.'
+  };
+  opcoes.hidden=false;
+  botoes.forEach(b=>b.addEventListener('click',()=>{
+   painel.dataset.modo=b.dataset.luz;
+   botoes.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   $('luz-titulo').textContent=b.textContent;
+   $('luz-legenda').textContent=notas[b.dataset.luz];
+  }));
+ }
+ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const io=new IntersectionObserver(itens=>itens.forEach(i=>{
+   if(i.isIntersecting){i.target.classList.add('lc-entra');io.unobserve(i.target);}
+  }),{threshold:.15});
+  document.querySelectorAll('[data-aparecer], .ensaio-foto, .luz-quadro').forEach(e=>io.observe(e));
+ }
+})();
