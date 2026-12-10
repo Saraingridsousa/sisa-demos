@@ -185,3 +185,67 @@ h2{letter-spacing:-.06em;font-size:clamp(2.4rem,5vw,4.6rem)}
 .service button{margin:0;color:#164875}
 @media(max-width:860px){.hero{grid-template-columns:.86fr 1.14fr}.service{grid-template-columns:82px 1fr 1.2fr}.service button{grid-column:3}.service p{align-self:start}}
 @media(max-width:680px){.top .header-inner{min-height:59px}.hero-bar{grid-template-columns:1fr auto;gap:8px}.hero-bar span:nth-child(2){display:none}.hero-bar span{font-size:.57rem}.hero{grid-template-columns:1fr;padding-block:24px;gap:19px}.hero-copy{padding:0}.hero h1{font-size:clamp(3.1rem,14vw,5.25rem);max-width:9ch}.hero-visual figcaption{font-size:.49rem}.hero-visual img{width:100%}.route-bar a{grid-template-columns:auto 1fr;gap:6px;padding:7px 4px;min-height:46px;font-size:.63rem}.route-bar i{display:none}.route-bar span{padding:2px 3px}.service{grid-template-columns:63px minmax(0,1fr);padding:15px 2px;gap:6px 9px}.service-top{grid-row:1/4;align-self:start}.service-top svg{height:33px;width:33px;padding:6px}.service p,.service button{grid-column:2}.service p{max-width:40ch}.section-head{padding-top:12px}}
+
+/* Painéis de operação: leitura em linhas, trilhas e fichas */
+.fault-panel{padding:58px 0;background:#101d2b;color:#f3f8fb;border-block:1px solid #304a60}
+.fault-grid{display:grid;grid-template-columns:.83fr 1.17fr;gap:clamp(21px,5vw,65px)}
+.fault-grid .eyebrow{color:#ff9c76}
+.fault-intro{color:#c3d2e0;margin-top:13px;max-width:33ch}
+.field-alert{display:flex;gap:10px;align-items:flex-start;margin-top:19px;padding:9px 11px;border-left:3px solid #ff7139;background:#213244;color:#e9f0f8;font-size:.82rem}
+.field-alert>span{color:#101d2b;background:#ff7139;font:900 1rem/1.5 var(--mono);padding:0 6px}
+.field-alert p{margin:0}
+.fault-rows{border-top:1px solid #4c647b}
+.fault-rows details{border-bottom-color:#4c647b;padding:0}
+.fault-rows summary{list-style-position:inside;color:#edf7ff;min-height:55px;padding:14px 1px;font-weight:800}
+.fault-rows summary b{color:#ff9c76;font:700 .75rem var(--mono);margin:0 8px 0 5px}
+.fault-rows details[open] summary{color:#ffb395}
+.fault-rows details p{color:#cfdfeb;padding:0 0 8px}
+.fault-rows details>div{padding:0 13px 8px}
+.fault-rows details button{color:#ffc0a7}
+.contexts{background:#e6f0f6;border-color:#bdcddd}
+.context-grid{display:grid;gap:11px;grid-template-columns:1fr}
+.context-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);border-radius:0;border:1px solid var(--line)}
+.context-card:nth-child(even){grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+.context-card:nth-child(even) figure{grid-column:2;grid-row:1}
+.context-card:nth-child(even) .context-copy{grid-column:1;grid-row:1}
+.context-card figure{display:grid;place-items:stretch;background:#cbdde7}
+.context-card img{height:100%;object-fit:cover;filter:saturate(.72)}
+.context-card figcaption{border-radius:2px;font-family:var(--mono);background:#f3f8fb;color:#173349;border-color:#c9dcea}
+.context-copy{align-self:center}
+.context-copy ul{font-size:.83rem}
+.context-copy .text-link{color:#17486c}
+.compare-grid{gap:0;border:1px solid var(--line)}
+.compare-card,.compare-card.scheduled{padding:clamp(19px,4vw,33px);border:0;border-radius:0;background:#fff}
+.compare-card.scheduled{background:#e2edf6;border-left:1px solid var(--line)}
+.compare-card dt{font-family:var(--mono);font-size:.76rem;text-transform:uppercase;color:#274b66}
+.compare-card dd{color:var(--muted)}
+.plan-note{background:#e2edf6;border-color:#ff7139}
+.diagnosis{background:#101d2b;background-image:repeating-linear-gradient(90deg,transparent 0 44px,#20374a 45px 46px)}
+.diagnosis .eyebrow,.privacy{color:#ffc0a7}
+.diag-text{color:#c9dbe9}
+.questionnaire,.prep-interactive{border-radius:3px;border-left:5px solid #ff7139}
+select,textarea{border-radius:3px;background:#eaf2f8;border-color:#a2b9cd;color:#193952}
+label b{color:#87391f}
+.result label{font-family:var(--mono)}
+.prep-section{background:#e8f0f7;border-color:var(--line)}
+.prep-interactive{border-color:#bfcedd;border-left-color:#ff7139;background:#fff}
+.prep-itens label{border-radius:3px;background:#e9f1f8;border-color:#c3d2df;color:#273c55}
+.prep-itens label:has(input:checked){background:#ffe1d3;border-color:#f4bcaa}
+.prep-itens input{accent-color:#9e3d1d}
+.prep-interactive .prep-count{color:#17486c;font-family:var(--mono)}
+.prep-section .eyebrow{color:#17486c}
+.process li{border-color:#9eb8cc}
+.handoff{padding:60px 0 72px}
+.ticket{border:1px solid #aabfd1;background:#fff;padding:0 clamp(14px,4vw,34px) 20px}
+.ticket-heading{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:2px solid #12253b;font:700 .72rem/1.3 var(--mono)}
+.ticket-heading p span{display:block;color:#4b6480;margin-top:3px}
+.ticket-id{background:#ff7139;color:#12253b;padding:6px 9px}
+.ticket-fields{padding:0;margin:0 0 11px}
+.ticket-fields div{display:grid;grid-template-columns:minmax(130px,.65fr) 1.35fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ticket-fields dt{font:800 .86rem/1.45 var(--mono);color:#17486c}
+.ticket-fields dd{margin:0;color:var(--muted);font-size:.92rem}
+.faq,.footer{background:#e4edf6}
+@media(max-width:680px){
+.fault-panel,.handoff{padding:42px 0}.fault-grid,.context-card,.context-card:nth-child(even),.compare-grid{grid-template-columns:1fr}.context-card:nth-child(even) figure,.context-card:nth-child(even) .context-copy{grid-area:auto}.context-card img{height:auto}
+.compare-card.scheduled{border-left:0;border-top:1px solid var(--line)}.ticket-fields div{grid-template-columns:1fr;gap:4px}.fault-intro{max-width:45ch}
+}
