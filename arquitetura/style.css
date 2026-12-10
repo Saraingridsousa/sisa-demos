@@ -38,3 +38,17 @@ dialog{width:min(790px,calc(100% - 32px));max-height:90dvh;border:0;padding:0;ba
 html[data-movimento="reduzido"]{scroll-behavior:auto}
 html[data-movimento="reduzido"] *,html[data-movimento="reduzido"] *::before,html[data-movimento="reduzido"] *::after{transition:none!important;animation:none!important}
 html[data-movimento="reduzido"] .hero-deck img,html[data-movimento="reduzido"] .ensaio-foto:hover img,html[data-movimento="reduzido"] .luz-quadro img{transform:none!important}
+
+/* Movimento editorial: cada elemento anima uma vez, sem esconder a página antes. */
+[data-aparecer="cartao"]:nth-child(2),[data-aparecer="etapa"]:nth-child(2){animation-delay:85ms}
+[data-aparecer="cartao"]:nth-child(3),[data-aparecer="etapa"]:nth-child(3){animation-delay:170ms}
+.case-board.lc-entra{animation-name:lc-planta;animation-duration:.85s}
+@keyframes lc-planta{from{opacity:.48;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.steps article{position:relative}
+.steps article.lc-entra::before{content:"";position:absolute;top:-1px;left:0;width:100%;height:1px;background:var(--accent);transform-origin:left;animation:lc-traco .7s .12s ease-out both}
+@keyframes lc-traco{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.8}}
+.materiais.lc-entra .swatch{animation:lc-amostra .5s .12s ease-out both}
+.materiais.lc-entra li:nth-child(2) .swatch{animation-delay:.2s}
+.materiais.lc-entra li:nth-child(3) .swatch{animation-delay:.28s}
+@keyframes lc-amostra{from{transform:scale(.82);opacity:.4}to{transform:scale(1);opacity:1}}
+@media(max-width:650px){[data-aparecer="cartao"]:nth-child(n),[data-aparecer="etapa"]:nth-child(n){animation-delay:0s}}

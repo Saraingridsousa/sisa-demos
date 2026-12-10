@@ -161,9 +161,9 @@ const movimentoReduzido = () => movimentoManual || preferenciaMovimento.matches;
    $('luz-legenda').textContent=notas[b.dataset.luz];
   }));
  }
- if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(itens=>itens.forEach(i=>{
-   if(i.isIntersecting){i.target.classList.add('lc-entra');io.unobserve(i.target);}
+   if(i.isIntersecting){if(!movimentoReduzido())i.target.classList.add('lc-entra');io.unobserve(i.target);}
   }),{threshold:.15});
   document.querySelectorAll('[data-aparecer], .ensaio-foto, .luz-quadro').forEach(e=>io.observe(e));
  }
